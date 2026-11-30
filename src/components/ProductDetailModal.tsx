@@ -259,14 +259,16 @@ export function ProductDetailModal({
         className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close product details"
-          className="sticky top-3 float-right mr-3 mt-3 sm:mr-4 sm:mt-4 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="sticky top-0 z-20 h-0 flex justify-end pointer-events-none">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close product details"
+            className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-700/80 bg-white/90 dark:bg-zinc-900/90 text-zinc-700 dark:text-zinc-200 shadow-sm backdrop-blur-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 items-stretch">
           {/* Left Column: Multi-Image Gallery */}
