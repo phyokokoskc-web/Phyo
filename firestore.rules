@@ -66,7 +66,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'id', 'sku', 'name', 'nameMm', 'category', 'price', 'compareAtPrice',
-          'stock', 'popular', 'rating', 'soldCount', 'image', 'images', 'variants',
+          'stock', 'popular', 'rating', 'reviewCount', 'soldCount', 'image', 'images', 'variants',
           'description', 'descriptionMm', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.id)
@@ -79,6 +79,7 @@ service cloud.firestore {
         && data.stock is number && data.stock >= 0
         && data.popular is bool
         && data.rating is number && data.rating >= 0 && data.rating <= 5
+        && isOptNumber(data, 'reviewCount', 0)
         && data.soldCount is number && data.soldCount >= 0
         && data.image is string && data.image.size() <= 800000
         && (!('images' in data) || (
@@ -322,6 +323,27 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidProductReview(data, productId) {
+      return data.keys().hasAll([
+          'id', 'productId', 'buyerId', 'buyerName', 'rating',
+          'comment', 'verifiedPurchase', 'createdAt', 'serverCreatedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'productId', 'buyerId', 'buyerName', 'rating',
+          'comment', 'verifiedPurchase', 'createdAt', 'serverCreatedAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.productId == productId
+        && isValidId(data.buyerId)
+        && data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 120
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() <= 1000
+        && data.verifiedPurchase is bool
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.serverCreatedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
     match /test/connection {
       allow get: if true;
@@ -354,9 +376,56 @@ service cloud.firestore {
             && incoming().stock >= 0
             && incoming().stock < existing().stock
             && incoming().soldCount == existing().soldCount + (existing().stock - incoming().stock)
+          ) ||
+          (
+            isVerifiedUser()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'reviewCount', 'updatedAt'])
+            && incoming().rating >= 0 && incoming().rating <= 5
+            && ('reviewCount' in incoming()) && incoming().reviewCount is number && incoming().reviewCount >= 0
+            && (
+              (
+                existsAfter(/databases/$(database)/documents/products/$(productId)/reviews/$(request.auth.uid))
+                && getAfter(/databases/$(database)/documents/products/$(productId)/reviews/$(request.auth.uid)).data.buyerId == request.auth.uid
+              ) ||
+              (
+                exists(/databases/$(database)/documents/products/$(productId)/reviews/$(request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/products/$(productId)/reviews/$(request.auth.uid))
+              )
+            )
           )
         );
       allow delete: if isAdmin() && isValidId(productId);
+
+      match /reviews/{reviewId} {
+        allow get: if isValidId(productId) && isValidId(reviewId);
+        allow list: if resource.data.productId == productId;
+        allow create: if isVerifiedUser()
+          && isValidId(productId)
+          && isValidId(reviewId)
+          && reviewId == request.auth.uid
+          && exists(/databases/$(database)/documents/products/$(productId))
+          && isValidProductReview(incoming(), productId)
+          && incoming().id == reviewId
+          && incoming().buyerId == request.auth.uid
+          && incoming().serverCreatedAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(productId)
+          && isValidId(reviewId)
+          && reviewId == request.auth.uid
+          && exists(/databases/$(database)/documents/products/$(productId))
+          && isValidProductReview(incoming(), productId)
+          && incoming().id == existing().id
+          && incoming().productId == existing().productId
+          && incoming().buyerId == existing().buyerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().serverCreatedAt == existing().serverCreatedAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['buyerName', 'rating', 'comment', 'verifiedPurchase', 'updatedAt']);
+        allow delete: if (isAdmin() || (isVerifiedUser() && reviewId == request.auth.uid && resource != null && existing().buyerId == request.auth.uid))
+          && isValidId(productId)
+          && isValidId(reviewId);
+      }
     }
 
     match /banners/{bannerId} {

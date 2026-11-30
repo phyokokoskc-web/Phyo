@@ -15,6 +15,7 @@ export interface Product {
   stock: number;
   popular: boolean;
   rating: number;
+  reviewCount?: number;
   soldCount: number;
   image: string;
   images?: string[];
@@ -22,6 +23,18 @@ export interface Product {
   description: string;
   descriptionMm: string;
   createdAt: string;
+}
+
+export interface ProductReview {
+  id: string;
+  productId: string;
+  buyerId: string;
+  buyerName: string;
+  rating: number;
+  comment: string;
+  verifiedPurchase: boolean;
+  createdAt: string;
+  updatedAt?: string;
 }
 
 export interface BannerSlide {

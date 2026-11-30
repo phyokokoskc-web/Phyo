@@ -1,4 +1,4 @@
-import { Heart, Images, ShoppingBag, Zap } from 'lucide-react';
+import { Heart, Images, ShoppingBag, Star, Zap } from 'lucide-react';
 import type { Language, Product } from '../types';
 import { formatMMK } from '../utils/format';
 import { t } from '../i18n';
@@ -104,14 +104,27 @@ export function ProductCard({
             </h3>
           </button>
 
-          <div className="flex items-baseline gap-2 min-w-0 mb-2.5">
-            <span className="font-mono-tabular text-sm sm:text-[15px] font-bold text-zinc-900 dark:text-zinc-100">
-              {formatMMK(product.price)}
-            </span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="font-mono-tabular text-[11px] sm:text-xs text-zinc-400 line-through">
-                {formatMMK(product.compareAtPrice)}
+          <div className="flex flex-wrap items-center justify-between gap-2 min-w-0 mb-2.5">
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="font-mono-tabular text-sm sm:text-[15px] font-bold text-zinc-900 dark:text-zinc-100">
+                {formatMMK(product.price)}
               </span>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <span className="font-mono-tabular text-[11px] sm:text-xs text-zinc-400 line-through">
+                  {formatMMK(product.compareAtPrice)}
+                </span>
+              )}
+            </div>
+            {(product.rating > 0 || (product.reviewCount ?? 0) > 0) && (
+              <div className="inline-flex items-center gap-1 text-[11px] font-mono-tabular text-zinc-600 dark:text-zinc-300 shrink-0">
+                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+                  {product.rating.toFixed(1)}
+                </span>
+                {(product.reviewCount ?? 0) > 0 && (
+                  <span className="text-zinc-400">({product.reviewCount})</span>
+                )}
+              </div>
             )}
           </div>
 
@@ -223,14 +236,27 @@ export function ProductCard({
         </button>
 
         <div className="mt-auto space-y-2 sm:space-y-3 pt-2 sm:pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80">
-          <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2 min-w-0">
-            <span className="font-mono-tabular text-xs sm:text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">
-              {formatMMK(product.price)}
-            </span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="font-mono-tabular text-[10px] sm:text-xs text-zinc-400 line-through">
-                {formatMMK(product.compareAtPrice)}
+          <div className="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+            <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2 min-w-0">
+              <span className="font-mono-tabular text-xs sm:text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">
+                {formatMMK(product.price)}
               </span>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <span className="font-mono-tabular text-[10px] sm:text-xs text-zinc-400 line-through">
+                  {formatMMK(product.compareAtPrice)}
+                </span>
+              )}
+            </div>
+            {(product.rating > 0 || (product.reviewCount ?? 0) > 0) && (
+              <div className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-mono-tabular text-zinc-600 dark:text-zinc-300 shrink-0">
+                <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-500 fill-amber-500" />
+                <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+                  {product.rating.toFixed(1)}
+                </span>
+                {(product.reviewCount ?? 0) > 0 && (
+                  <span className="text-zinc-400">({product.reviewCount})</span>
+                )}
+              </div>
             )}
           </div>
 

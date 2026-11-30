@@ -15,6 +15,7 @@
         "stock": { "type": "number" },
         "popular": { "type": "boolean" },
         "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
         "soldCount": { "type": "number" },
         "image": { "type": "string", "maxLength": 800000 },
         "images": { "type": "array" },
@@ -200,12 +201,34 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "buyerUid", "buyerName", "endpoint", "p256dh", "auth", "userAgent", "enabled", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Buyer rating (1-5 stars) and review comment on a catalog product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "buyerId", "buyerName", "rating", "comment", "verifiedPurchase", "createdAt", "serverCreatedAt", "updatedAt"]
     }
   },
   "firestore": {
     "/products/{productId}": {
       "schema": { "$ref": "#/entities/Product" },
-      "description": "Public storefront product catalog; writable by admin (and stock decrement on checkout)."
+      "description": "Public storefront product catalog; writable by admin (and atomic stock decrement on checkout or rating aggregate sync on review)."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Publicly readable product reviews; each verified buyer may create/update/delete their own review (reviewId == buyerUid)."
     },
     "/banners/{bannerId}": {
       "schema": { "$ref": "#/entities/BannerSlide" },

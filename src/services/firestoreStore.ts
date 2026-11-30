@@ -132,7 +132,13 @@ export function normalizeProductPayload(prod: Product) {
     price: Math.max(0, Number(prod.price) || 0),
     stock: Math.max(0, Number(prod.stock) || 0),
     popular: Boolean(prod.popular),
-    rating: Math.min(5, Math.max(0, Number(prod.rating) || 4.9)),
+    rating:
+      typeof prod.rating === 'number' && Number.isFinite(prod.rating)
+        ? Math.min(5, Math.max(0, prod.rating))
+        : 4.9,
+    ...(typeof prod.reviewCount === 'number' && Number.isFinite(prod.reviewCount) && prod.reviewCount >= 0
+      ? { reviewCount: Math.floor(prod.reviewCount) }
+      : {}),
     soldCount: Math.max(0, Number(prod.soldCount) || 0),
     image: coverImage,
     ...(boundedImages.length > 0 ? { images: boundedImages } : {}),
@@ -1285,3 +1291,125 @@ export async function dispatchBackgroundWebPush(input: {
     return { configured: false, sent: 0, failed: subs.length, totalTargets: subs.length };
   }
 }
+
+// --- Product Reviews & Ratings ---
+export async function submitProductReviewDoc(input: {
+  productId: string;
+  buyerUid: string;
+  buyerName: string;
+  rating: number;
+  comment: string;
+  verifiedPurchase: boolean;
+}): Promise<void> {
+  const cleanProductId = sanitizeId(input.productId);
+  const cleanBuyerUid = sanitizeId(input.buyerUid);
+  const path = `products/${cleanProductId}/reviews/${cleanBuyerUid}`;
+  const cleanRating = Math.min(5, Math.max(1, Math.round(Number(input.rating) || 5)));
+  const cleanComment = clampStr((input.comment || '').trim(), 1000, '');
+  const cleanBuyerName = clampStr((input.buyerName || '').trim() || 'Buyer', 120, 'Buyer') || 'Buyer';
+
+  try {
+    const reviewRef = doc(db, 'products', cleanProductId, 'reviews', cleanBuyerUid);
+    const [existingSnap, allSnap] = await Promise.all([
+      getDoc(reviewRef),
+      getDocs(
+        query(
+          collection(db, 'products', cleanProductId, 'reviews'),
+          where('productId', '==', cleanProductId)
+        )
+      ),
+    ]);
+
+    const ratingMap = new Map<string, number>();
+    allSnap.forEach((d) => {
+      const data = d.data() as { rating?: number };
+      if (typeof data.rating === 'number' && data.rating >= 1 && data.rating <= 5) {
+        ratingMap.set(d.id, data.rating);
+      }
+    });
+    ratingMap.set(cleanBuyerUid, cleanRating);
+
+    const reviewCount = ratingMap.size;
+    const sum = Array.from(ratingMap.values()).reduce((acc, val) => acc + val, 0);
+    const avgRating = reviewCount > 0 ? Math.round((sum / reviewCount) * 10) / 10 : cleanRating;
+
+    const batch = writeBatch(db);
+    if (existingSnap.exists()) {
+      batch.update(reviewRef, {
+        buyerName: cleanBuyerName,
+        rating: cleanRating,
+        comment: cleanComment,
+        verifiedPurchase: Boolean(input.verifiedPurchase),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.set(reviewRef, {
+        id: cleanBuyerUid,
+        productId: cleanProductId,
+        buyerId: cleanBuyerUid,
+        buyerName: cleanBuyerName,
+        rating: cleanRating,
+        comment: cleanComment,
+        verifiedPurchase: Boolean(input.verifiedPurchase),
+        createdAt: new Date().toISOString(),
+        serverCreatedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    batch.update(doc(db, 'products', cleanProductId), {
+      rating: avgRating,
+      reviewCount,
+      updatedAt: serverTimestamp(),
+    });
+
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteProductReviewDoc(
+  productId: string,
+  reviewId: string
+): Promise<void> {
+  const cleanProductId = sanitizeId(productId);
+  const cleanReviewId = sanitizeId(reviewId);
+  const path = `products/${cleanProductId}/reviews/${cleanReviewId}`;
+
+  try {
+    const allSnap = await getDocs(
+      query(
+        collection(db, 'products', cleanProductId, 'reviews'),
+        where('productId', '==', cleanProductId)
+      )
+    );
+
+    const remainingRatings: number[] = [];
+    allSnap.forEach((d) => {
+      if (d.id !== cleanReviewId) {
+        const data = d.data() as { rating?: number };
+        if (typeof data.rating === 'number' && data.rating >= 1 && data.rating <= 5) {
+          remainingRatings.push(data.rating);
+        }
+      }
+    });
+
+    const reviewCount = remainingRatings.length;
+    const sum = remainingRatings.reduce((acc, val) => acc + val, 0);
+    const avgRating = reviewCount > 0 ? Math.round((sum / reviewCount) * 10) / 10 : 0;
+
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'products', cleanProductId, 'reviews', cleanReviewId));
+    batch.update(doc(db, 'products', cleanProductId), {
+      rating: avgRating,
+      reviewCount,
+      updatedAt: serverTimestamp(),
+    });
+
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
+}
+

@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Truck, PackageCheck, XCircle, MessageSquare } from 'lucide-react';
+import { CheckCircle2, Clock, Truck, PackageCheck, XCircle, MessageSquare, Star } from 'lucide-react';
 import type { Language, Order, OrderStatus, Product } from '../types';
 import { formatDateTime, formatMMK } from '../utils/format';
 import { t } from '../i18n';
@@ -13,6 +13,7 @@ interface OrdersViewProps {
   lang: Language;
   onSignInGoogle: () => Promise<void>;
   onChatAboutOrder: (order: Order) => void;
+  onReviewProduct?: (productId: string) => void;
 }
 
 const PROGRESS_STEPS: OrderStatus[] = ['Pending', 'Verified', 'Shipped', 'Delivered'];
@@ -25,6 +26,7 @@ export function OrdersView({
   lang,
   onSignInGoogle,
   onChatAboutOrder,
+  onReviewProduct,
 }: OrdersViewProps) {
   const dict = t(lang);
 
@@ -196,10 +198,8 @@ export function OrdersView({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
                   <div className="md:col-span-2 space-y-3">
                     {order.items.map((item, i) => {
-                      const fallbackImg =
-                        item.image ||
-                        products.find((p) => p.id === item.productId)?.image ||
-                        '';
+                      const catalogMatch = products.find((p) => p.id === item.productId);
+                      const fallbackImg = item.image || catalogMatch?.image || '';
                       return (
                       <div key={`${item.productId}-${i}`} className="flex items-center gap-3.5">
                         <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
@@ -213,8 +213,20 @@ export function OrdersView({
                           <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
                             {lang === 'mm' ? item.nameMm : item.name}
                           </div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                            {item.variant} · Qty <span className="font-mono-tabular">{item.quantity}</span>
+                          <div className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-2 mt-0.5">
+                            <span>
+                              {item.variant} · Qty <span className="font-mono-tabular">{item.quantity}</span>
+                            </span>
+                            {catalogMatch && onReviewProduct && order.status !== 'Cancelled' && (
+                              <button
+                                type="button"
+                                onClick={() => onReviewProduct(item.productId)}
+                                className="inline-flex items-center gap-1 rounded-md border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/80 dark:bg-amber-950/30 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
+                              >
+                                <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                                <span>{dict.orders.rateProduct}</span>
+                              </button>
+                            )}
                           </div>
                         </div>
                         <div className="font-mono-tabular text-sm font-semibold text-zinc-900 dark:text-zinc-100">

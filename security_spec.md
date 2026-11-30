@@ -22,4 +22,5 @@
 12. **Resource Poisoning / Oversized String**: Admin or buyer attempts to write a 1.5MB string into `name` or `id` -> `PERMISSION_DENIED` (`.size()` / `isValidId()` fails).
 13. **Non-Admin Notification Forgery & Targeted Read Isolation**: Verified buyer attempts `create` on `/notifications/notif-evil` or Buyer B attempts `get`/`list` on a notification where `targetBuyerId == 'buyer-a'` -> `PERMISSION_DENIED`.
 14. **Cross-User Push Subscription Hijacking / Scraping**: Buyer B attempts `create` on `/pushSubscriptions/sub-1` with `buyerUid: 'buyer-a'`, or attempts `get`/`list` of another buyer's push endpoint -> `PERMISSION_DENIED`.
+15. **Product Review Spoofing / Arbitrary Rating Manipulation**: Buyer B attempts `create` on `/products/{pid}/reviews/{buyerA}`, sets `rating: 10`, or tries to update `products/{pid}.rating` without an atomic matching review write/delete in the same batch -> `PERMISSION_DENIED`.
 

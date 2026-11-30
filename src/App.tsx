@@ -239,6 +239,7 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [directBuyRef, setDirectBuyRef] = useState<CartRef | null>(null);
   const [detailProductId, setDetailProductId] = useState<string | null>(null);
+  const [detailFocusReviews, setDetailFocusReviews] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatContext, setChatContext] = useState<string | undefined>(undefined);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -1668,7 +1669,10 @@ export default function App() {
               void handleToggleWishlist(prod.id);
             }}
             onBuyNow={(prod) => handleBuyNow(prod)}
-            onOpenDetail={(prod) => setDetailProductId(prod.id)}
+            onOpenDetail={(prod) => {
+              setDetailFocusReviews(false);
+              setDetailProductId(prod.id);
+            }}
           />
         ) : view === 'orders' ? (
           <OrdersView
@@ -1679,6 +1683,10 @@ export default function App() {
             lang={lang}
             onSignInGoogle={handleGoogleSignIn}
             onChatAboutOrder={(ord) => openChatWithContext(`Order #${ord.id}`)}
+            onReviewProduct={(pid) => {
+              setDetailFocusReviews(true);
+              setDetailProductId(pid);
+            }}
           />
         ) : view === 'profile' ? (
           <ProfileView
@@ -1927,7 +1935,10 @@ export default function App() {
                       onToggleWishlist={(id) => void handleToggleWishlist(id)}
                       onAddToBag={handleAddToBag}
                       onBuyNow={handleBuyNow}
-                      onOpenDetail={(prod) => setDetailProductId(prod.id)}
+                      onOpenDetail={(prod) => {
+                        setDetailFocusReviews(false);
+                        setDetailProductId(prod.id);
+                      }}
                     />
                   ))}
                 </div>
@@ -1999,7 +2010,28 @@ export default function App() {
         product={detailProduct}
         lang={lang}
         isWishlisted={detailProduct ? wishlist.includes(detailProduct.id) : false}
-        onClose={() => setDetailProductId(null)}
+        isAuthenticated={isAuthenticated}
+        buyerUid={authUser?.uid || ''}
+        buyerName={
+          profile.name !== 'Guest Buyer'
+            ? profile.name
+            : authUser?.displayName || authUser?.phoneNumber || 'Buyer'
+        }
+        isAdmin={isSellerAdmin}
+        hasPurchased={Boolean(
+          detailProduct &&
+            myOrders.some(
+              (o) =>
+                o.status !== 'Cancelled' &&
+                o.items.some((item) => item.productId === detailProduct.id)
+            )
+        )}
+        focusReviews={detailFocusReviews}
+        onSignInGoogle={handleGoogleSignIn}
+        onClose={() => {
+          setDetailProductId(null);
+          setDetailFocusReviews(false);
+        }}
         onToggleWishlist={(id) => void handleToggleWishlist(id)}
         onAddToBag={handleAddToBag}
         onBuyNow={handleBuyNow}
