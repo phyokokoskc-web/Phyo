@@ -70,7 +70,7 @@ export function BuyerAuthPanel({
         type="button"
         disabled={googleLoading}
         onClick={() => void handleGoogle()}
-        className="w-full inline-flex items-center justify-center gap-2.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2.5 rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light disabled:opacity-50 transition-colors cursor-pointer"
       >
         <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path

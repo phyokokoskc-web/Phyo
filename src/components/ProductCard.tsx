@@ -36,7 +36,7 @@ export function ProductCard({
 
   if (layout === 'list') {
     return (
-      <article className="group flex flex-row rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] overflow-hidden transition-colors hover:border-zinc-300 dark:hover:border-zinc-700">
+      <article className="group flex flex-row rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] overflow-hidden transition-colors hover:border-brand-teal/40 dark:hover:border-brand-teal-light/40">
         <div className="relative w-32 sm:w-44 shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-900">
           <button
             type="button"
@@ -58,8 +58,8 @@ export function ProductCard({
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
             className={`absolute top-2 left-2 flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
               isWishlisted
-                ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white'
-                : 'bg-white/90 text-zinc-700 border-zinc-200 hover:bg-white dark:bg-zinc-900/90 dark:text-zinc-200 dark:border-zinc-700'
+                ? 'bg-brand-coral text-white border-brand-coral'
+                : 'bg-white/90 text-brand-navy border-slate-200 hover:bg-white dark:bg-[#0F1923]/90 dark:text-slate-200 dark:border-[#243649]'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -133,7 +133,7 @@ export function ProductCard({
               type="button"
               disabled={outOfStock}
               onClick={() => onAddToBag(product)}
-              className="inline-flex min-h-[34px] sm:min-h-[38px] items-center justify-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[34px] sm:min-h-[38px] items-center justify-center gap-1 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#0F1923] px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-brand-navy dark:text-slate-100 hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-teal-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{dict.home.addToBag}</span>
@@ -143,7 +143,7 @@ export function ProductCard({
               type="button"
               disabled={outOfStock}
               onClick={() => onBuyNow(product)}
-              className="inline-flex min-h-[34px] sm:min-h-[38px] items-center justify-center gap-1 rounded-lg bg-zinc-900 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[34px] sm:min-h-[38px] items-center justify-center gap-1 rounded-lg bg-brand-coral px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">
@@ -157,7 +157,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="group flex flex-col rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="group flex flex-col rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-teal/40 dark:hover:border-brand-teal-light/40">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
         <button
           type="button"
@@ -179,8 +179,8 @@ export function ProductCard({
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
           className={`absolute top-2 right-2 sm:top-3 sm:right-3 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
             isWishlisted
-              ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white'
-              : 'bg-white/90 text-zinc-700 border-zinc-200 hover:bg-white dark:bg-zinc-900/90 dark:text-zinc-200 dark:border-zinc-700'
+              ? 'bg-brand-coral text-white border-brand-coral'
+              : 'bg-white/90 text-brand-navy border-slate-200 hover:bg-white dark:bg-[#0F1923]/90 dark:text-slate-200 dark:border-[#243649]'
           }`}
         >
           <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -202,7 +202,7 @@ export function ProductCard({
               <span className="hidden sm:inline" aria-hidden="true">
                 ·
               </span>
-              <span className="hidden sm:inline text-amber-700 dark:text-amber-400 font-medium">
+              <span className="hidden sm:inline text-brand-coral dark:text-[#FF786D] font-medium">
                 {dict.home.popularTag}
               </span>
             </>
@@ -265,7 +265,7 @@ export function ProductCard({
               type="button"
               disabled={outOfStock}
               onClick={() => onAddToBag(product)}
-              className="inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#0F1923] px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-brand-navy dark:text-slate-100 hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-teal-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
             >
               <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span className="truncate">{dict.home.addToBag}</span>
@@ -275,7 +275,7 @@ export function ProductCard({
               type="button"
               disabled={outOfStock}
               onClick={() => onBuyNow(product)}
-              className="inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-brand-coral px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
             >
               <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span className="truncate">

@@ -38,7 +38,7 @@ export function BannerSlider({ banners, lang, onSelectCategory }: BannerSliderPr
       aria-label="Featured Collections"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900"
+      className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-brand-navy"
     >
       <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden">
         {banners.map((slide, idx) => (
@@ -78,7 +78,7 @@ export function BannerSlider({ banners, lang, onSelectCategory }: BannerSliderPr
             <button
               type="button"
               onClick={() => onSelectCategory(current.targetCategory)}
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy hover:bg-[#F3F8FB] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{lang === 'mm' ? current.ctaLabelMm : current.ctaLabel}</span>
               <ArrowRight className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function BannerSlider({ banners, lang, onSelectCategory }: BannerSliderPr
               onClick={() => setActiveIdx(idx)}
               aria-label={`Go to slide ${idx + 1}`}
               className={`h-1.5 rounded-sm transition-all cursor-pointer ${
-                idx === activeIdx ? 'w-8 bg-white' : 'w-3 bg-white/40 hover:bg-white/65'
+                idx === activeIdx ? 'w-8 bg-brand-coral-bright' : 'w-3 bg-white/40 hover:bg-white/65'
               }`}
             />
           ))}

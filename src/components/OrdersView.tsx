@@ -99,10 +99,10 @@ export function OrdersView({
             return (
               <article
                 key={order.id}
-                className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] overflow-hidden"
+                className="rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] overflow-hidden"
               >
                 {/* Order Summary Top Row */}
-                <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-zinc-50/70 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800">
+                <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-slate-50/70 dark:bg-[#0F1923]/70 border-b border-slate-200 dark:border-[#1E2E3F]">
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     <span className="font-mono-tabular font-bold text-zinc-900 dark:text-zinc-100">
                       {dict.orders.orderId} #{order.id}
@@ -157,8 +157,8 @@ export function OrdersView({
                               <span
                                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-mono-tabular font-semibold ${
                                   completed
-                                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                                    : 'bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500'
+                                    ? 'bg-brand-teal text-white dark:bg-brand-teal-light dark:text-white'
+                                    : 'bg-slate-100 text-zinc-400 dark:bg-[#1C2A38] dark:text-zinc-500'
                                 }`}
                               >
                                 {idx + 1}
@@ -167,8 +167,8 @@ export function OrdersView({
                                 className={`h-0.5 flex-1 ${
                                   idx < PROGRESS_STEPS.length - 1
                                     ? activeStepIdx > idx
-                                      ? 'bg-zinc-900 dark:bg-zinc-100'
-                                      : 'bg-zinc-200 dark:bg-zinc-800'
+                                      ? 'bg-brand-teal dark:bg-brand-teal-light'
+                                      : 'bg-slate-200 dark:bg-[#1E2E3F]'
                                     : 'bg-transparent'
                                 }`}
                               />

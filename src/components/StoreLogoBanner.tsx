@@ -81,7 +81,7 @@ export function StoreLogoBanner({
   return (
     <section
       aria-label={`${brand.storeName} Logo Banner`}
-      className={`rounded-xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-r from-white via-zinc-50/90 to-zinc-100/70 dark:from-[#16191F] dark:via-[#171B22] dark:to-zinc-900/80 px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-xs ${
+      className={`rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-gradient-to-r from-white via-[#F3F8FB] to-[#FFF4F3] dark:from-[#131F2B] dark:via-[#142331] dark:to-[#1F1922] px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-xs ${
         !brand.showLogoBanner && isAdmin ? 'opacity-75' : ''
       }`}
     >
@@ -99,7 +99,7 @@ export function StoreLogoBanner({
             </div>
           ) : (
             <div
-              className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-display text-sm sm:text-base font-bold tracking-tight"
+              className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-lg bg-gradient-to-br from-brand-teal to-brand-coral-bright text-white flex items-center justify-center font-display text-sm sm:text-base font-bold tracking-tight"
               aria-hidden="true"
             >
               {getMonogram(brand.storeName)}
@@ -108,7 +108,7 @@ export function StoreLogoBanner({
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <span className="font-display text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+              <span className="font-display text-sm sm:text-base font-bold tracking-tight text-brand-navy dark:text-white truncate">
                 {brand.storeName}
               </span>
               {headline && (

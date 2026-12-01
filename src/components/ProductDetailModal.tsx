@@ -256,7 +256,7 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] shadow-2xl"
+        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-20 h-0 flex justify-end pointer-events-none">
@@ -425,8 +425,8 @@ export function ProductDetailModal({
                     onClick={() => setSelectedVariant(variant)}
                     className={`rounded-lg px-3.5 py-2 text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                       selectedVariant === variant
-                        ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                        : 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-700'
+                        ? 'bg-brand-navy text-white border-brand-navy dark:bg-brand-teal dark:text-white dark:border-brand-teal'
+                        : 'bg-slate-50 text-zinc-700 border-slate-200 hover:border-brand-teal dark:bg-[#0F1923] dark:text-zinc-300 dark:border-[#243649]'
                     }`}
                   >
                     {variant}
@@ -457,7 +457,7 @@ export function ProductDetailModal({
                     onAddToBag(product, selectedVariant);
                     onClose();
                   }}
-                  className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#0F1923] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-brand-navy dark:text-slate-100 hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-teal-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>{dict.pdp.addToBag}</span>
@@ -469,7 +469,7 @@ export function ProductDetailModal({
                     onBuyNow(product, selectedVariant);
                     onClose();
                   }}
-                  className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-brand-coral px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Zap className="w-4 h-4 shrink-0" />
                   <span>{outOfStock ? dict.home.outOfStock : dict.pdp.buyNow}</span>
@@ -480,8 +480,8 @@ export function ProductDetailModal({
                   aria-label={isWishlisted ? dict.pdp.savedWishlist : dict.pdp.saveWishlist}
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                     isWishlisted
-                      ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                      ? 'bg-brand-coral text-white border-brand-coral'
+                      : 'border-slate-200 dark:border-[#243649] text-brand-navy dark:text-slate-200 hover:border-brand-coral hover:text-brand-coral'
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -575,7 +575,7 @@ export function ProductDetailModal({
                 type="button"
                 disabled={signingIn}
                 onClick={() => void handleGoogleLogin()}
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light disabled:opacity-50 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>{signingIn ? dict.auth.signingInGoogle : dict.auth.signInGoogle}</span>
@@ -584,7 +584,7 @@ export function ProductDetailModal({
           ) : (
             <form
               onSubmit={handleReviewSubmit}
-              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-4 sm:p-5 space-y-4"
+              className="rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-4 sm:p-5 space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -647,7 +647,7 @@ export function ProductDetailModal({
                   value={draftComment}
                   onChange={(e) => setDraftComment(e.target.value)}
                   placeholder={dict.pdp.commentPlaceholder}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100"
+                  className="w-full rounded-lg border border-slate-200 dark:border-[#243649] bg-slate-50/70 dark:bg-[#0F1923] px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-teal dark:focus:ring-brand-teal-light"
                 />
               </div>
 
@@ -667,7 +667,7 @@ export function ProductDetailModal({
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {submittingReview
                     ? dict.pdp.submittingReview
@@ -706,10 +706,10 @@ export function ProductDetailModal({
                 return (
                   <article
                     key={rev.id}
-                    className={`rounded-xl border p-4 bg-white dark:bg-[#16191F] ${
+                    className={`rounded-xl border p-4 bg-white dark:bg-[#131F2B] ${
                       isOwn
-                        ? 'border-zinc-400 dark:border-zinc-600'
-                        : 'border-zinc-200 dark:border-zinc-800'
+                        ? 'border-brand-teal/50 dark:border-brand-teal-light/50'
+                        : 'border-slate-200 dark:border-[#1E2E3F]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -719,7 +719,7 @@ export function ProductDetailModal({
                             {rev.buyerName}
                           </span>
                           {isOwn && (
-                            <span className="rounded bg-zinc-900 dark:bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-white dark:text-zinc-900">
+                            <span className="rounded bg-brand-navy dark:bg-brand-teal px-1.5 py-0.5 text-[10px] font-semibold text-white">
                               {dict.pdp.youBadge}
                             </span>
                           )}

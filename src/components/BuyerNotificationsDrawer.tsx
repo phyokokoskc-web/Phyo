@@ -94,11 +94,11 @@ export function BuyerNotificationsDrawer({
         aria-modal="true"
         aria-label={dict.notifications.drawerTitle}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md h-full bg-white dark:bg-[#16191F] border-l border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col"
+        className="w-full max-w-md h-full bg-white dark:bg-[#131F2B] border-l border-slate-200 dark:border-[#1E2E3F] shadow-2xl flex flex-col"
       >
-        <div className="shrink-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-[#1E2E3F]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF5F9] dark:bg-[#192A3B] text-brand-teal dark:text-brand-teal-light">
               <Bell className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -202,7 +202,7 @@ export function BuyerNotificationsDrawer({
                       type="button"
                       disabled={pushEnabling}
                       onClick={onEnablePush}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-[11px] font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy dark:bg-brand-teal px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light disabled:opacity-50 cursor-pointer"
                     >
                       {pushEnabling ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />

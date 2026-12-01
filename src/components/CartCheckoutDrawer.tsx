@@ -260,11 +260,11 @@ export function CartCheckoutDrawer({
       onClick={handleDrawerClose}
     >
       <div
-        className="flex h-full w-full max-w-lg flex-col bg-white dark:bg-[#16191F] border-l border-zinc-200 dark:border-zinc-800 shadow-2xl"
+        className="flex h-full w-full max-w-lg flex-col bg-white dark:bg-[#131F2B] border-l border-slate-200 dark:border-[#1E2E3F] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#1E2E3F]">
           <div className="flex items-center gap-3">
             {step === 'checkout' && !isDirectBuy && (
               <button
@@ -332,7 +332,7 @@ export function CartCheckoutDrawer({
                   handleDrawerClose();
                   onGoToOrders();
                 }}
-                className="w-full rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+                className="w-full rounded-lg bg-brand-navy dark:bg-brand-teal px-5 py-3 text-sm font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-colors cursor-pointer"
               >
                 {dict.cart.viewTracking}
               </button>
@@ -349,7 +349,7 @@ export function CartCheckoutDrawer({
               <button
                 type="button"
                 onClick={handleDrawerClose}
-                className="rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 cursor-pointer"
+                className="rounded-lg bg-brand-navy dark:bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light cursor-pointer"
               >
                 {dict.cart.browseShop}
               </button>
@@ -572,8 +572,8 @@ export function CartCheckoutDrawer({
                             key={addr.id}
                             className={`flex items-start gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${
                               selectedAddrId === addr.id
-                                ? 'border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-800/60'
-                                : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                                ? 'border-brand-teal bg-[#F3F8FB] dark:border-brand-teal-light dark:bg-[#172838]'
+                                : 'border-slate-200 dark:border-[#243649] hover:border-slate-300 dark:hover:border-[#324A63]'
                             }`}
                           >
                             <input
@@ -581,7 +581,7 @@ export function CartCheckoutDrawer({
                               name="deliveryAddress"
                               checked={selectedAddrId === addr.id}
                               onChange={() => setSelectedAddrId(addr.id)}
-                              className="mt-1 accent-zinc-900 dark:accent-zinc-100"
+                              className="mt-1 accent-brand-teal dark:accent-brand-teal-light"
                             />
                             <div className="text-xs space-y-0.5">
                               <div className="font-semibold text-zinc-900 dark:text-zinc-100">
@@ -628,8 +628,8 @@ export function CartCheckoutDrawer({
                         onClick={() => setPaymentMethod(gw.id)}
                         className={`flex flex-col items-center justify-center gap-1.5 rounded-lg border px-2 py-3 text-xs font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-                            : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
+                            ? 'border-brand-navy bg-brand-navy text-white dark:border-brand-teal dark:bg-brand-teal dark:text-white'
+                            : 'border-slate-200 dark:border-[#243649] text-zinc-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-[#1C2D3E]'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -656,8 +656,8 @@ export function CartCheckoutDrawer({
                               onClick={() => setSelectedBank(b.bankName)}
                               className={`rounded-md px-2.5 py-1.5 text-xs font-medium border cursor-pointer ${
                                 selectedBank === b.bankName
-                                  ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                                  : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
+                                  ? 'bg-brand-navy text-white border-brand-navy dark:bg-brand-teal dark:text-white dark:border-brand-teal'
+                                  : 'bg-white dark:bg-[#0F1923] text-zinc-700 dark:text-zinc-300 border-slate-200 dark:border-[#243649]'
                               }`}
                             >
                               {b.bankName}
@@ -747,7 +747,7 @@ export function CartCheckoutDrawer({
 
         {/* Footer Totals */}
         {activeItems.length > 0 && step !== 'confirmed' && (
-          <div className="border-t border-zinc-200 dark:border-zinc-800 p-6 space-y-4 bg-zinc-50/70 dark:bg-zinc-900/40">
+          <div className="border-t border-slate-200 dark:border-[#1E2E3F] p-6 space-y-4 bg-slate-50/70 dark:bg-[#0F1923]">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                 <span>{dict.cart.subtotal}</span>
@@ -759,7 +759,7 @@ export function CartCheckoutDrawer({
                   {shippingFee === 0 ? dict.cart.free : formatMMK(shippingFee)}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 border-t border-zinc-200 dark:border-zinc-800 font-semibold text-zinc-900 dark:text-zinc-100">
+              <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-[#1E2E3F] font-semibold text-brand-navy dark:text-white">
                 <span>{dict.cart.total}</span>
                 <span className="font-mono-tabular text-base">{formatMMK(total)}</span>
               </div>
@@ -769,7 +769,7 @@ export function CartCheckoutDrawer({
               <button
                 type="button"
                 onClick={() => setStep('checkout')}
-                className="w-full rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+                className="w-full rounded-lg bg-brand-navy dark:bg-brand-teal px-5 py-3 text-sm font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-colors cursor-pointer"
               >
                 {dict.cart.proceedCheckout}
               </button>
@@ -778,7 +778,7 @@ export function CartCheckoutDrawer({
                 type="button"
                 disabled={submitting || !isAuthenticated}
                 onClick={handlePlaceOrder}
-                className="w-full rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors cursor-pointer"
+                className="w-full rounded-lg bg-brand-coral px-5 py-3 text-sm font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? dict.cart.placing : dict.cart.placeOrder}
               </button>

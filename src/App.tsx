@@ -1286,14 +1286,14 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#F8F9FA] text-zinc-900 dark:bg-[#0D0F12] dark:text-zinc-100 transition-colors ${
+      className={`min-h-screen flex flex-col bg-[#F6F8FA] text-[#0B253A] dark:bg-[#091017] dark:text-slate-100 transition-colors ${
         view !== 'admin' ? 'pb-16 md:pb-0' : ''
       }`}
     >
       {/* Buyer Storefront Navigation Bar (Hidden on dedicated /seller or /admin route) */}
       {view !== 'admin' ? (
         <>
-          <header className="sticky top-0 z-40 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#12151B]/95 backdrop-blur-sm">
+          <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-[#1D2B3A] bg-white/95 dark:bg-[#0F1923]/95 backdrop-blur-sm">
             <div className="mx-auto max-w-[1280px] px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-3 md:gap-8">
               {/* Zone 1: Single-line Brand Wordmark */}
               <a
@@ -1302,7 +1302,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('shop');
                 }}
-                className="inline-flex items-center gap-2 min-w-0 font-display text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 min-w-0 font-display text-base sm:text-lg font-bold tracking-tight text-brand-navy dark:text-white hover:text-brand-teal dark:hover:text-brand-teal-light transition-colors whitespace-nowrap cursor-pointer"
               >
                 {brand.logoImage && (
                   <img
@@ -1311,7 +1311,7 @@ export default function App() {
                     referrerPolicy="no-referrer"
                     onError={(e) => e.currentTarget.classList.add('hidden')}
                     onLoad={(e) => e.currentTarget.classList.remove('hidden')}
-                    className="h-7 w-7 rounded-md object-cover border border-zinc-200 dark:border-zinc-700 shrink-0"
+                    className="h-7 w-7 rounded-md object-cover border border-slate-200 dark:border-[#243649] shrink-0"
                   />
                 )}
                 <span className="truncate">{brand.storeName}</span>
@@ -1345,8 +1345,8 @@ export default function App() {
                       }}
                       className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100 font-semibold'
-                          : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                          ? 'border-brand-coral-bright text-brand-navy dark:border-brand-coral-bright dark:text-white font-semibold'
+                          : 'border-transparent text-slate-500 hover:text-brand-navy dark:text-slate-400 dark:hover:text-white'
                       }`}
                     >
                       {item.label}
@@ -1361,12 +1361,12 @@ export default function App() {
                   type="button"
                   onClick={() => setNotificationsOpen(true)}
                   aria-label={dict.notifications.bellLabel}
-                  className="relative inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#131F2B] px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-brand-navy dark:text-slate-100 hover:bg-[#F3F8FB] dark:hover:bg-[#192A3B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Bell className="w-4 h-4" />
+                  <Bell className="w-4 h-4 text-brand-teal dark:text-brand-teal-light" />
                   <span className="hidden sm:inline">{dict.notifications.bellLabel}</span>
                   {unreadNotifCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-mono-tabular font-bold">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-brand-coral text-white text-[10px] font-mono-tabular font-bold">
                       {unreadNotifCount}
                     </span>
                   )}
@@ -1378,7 +1378,7 @@ export default function App() {
                     setDirectBuyRef(null);
                     setCartOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand-navy dark:bg-brand-teal px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span className="font-mono-tabular">
@@ -1391,7 +1391,7 @@ export default function App() {
         </>
       ) : (
         /* Dedicated Seller Admin Header */
-        <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12151B]">
+        <header className="border-b border-slate-200 dark:border-[#1D2B3A] bg-white dark:bg-[#0F1923]">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 min-w-0">
               {brand.logoImage && (
@@ -1401,14 +1401,14 @@ export default function App() {
                   referrerPolicy="no-referrer"
                   onError={(e) => e.currentTarget.classList.add('hidden')}
                   onLoad={(e) => e.currentTarget.classList.remove('hidden')}
-                  className="h-6 w-6 rounded object-cover border border-zinc-200 dark:border-zinc-700 shrink-0"
+                  className="h-6 w-6 rounded object-cover border border-slate-200 dark:border-[#243649] shrink-0"
                 />
               )}
-              <span className="font-display text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap truncate">
+              <span className="font-display text-base font-bold tracking-tight text-brand-navy dark:text-white whitespace-nowrap truncate">
                 {brand.storeName}
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">/</span>
-              <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+              <span className="text-slate-300 dark:text-slate-700">/</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 {dict.admin.title}
               </span>
             </div>
@@ -1417,18 +1417,18 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setLang((l) => (l === 'en' ? 'mm' : 'en'))}
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-[#243649] px-2.5 py-1.5 font-medium text-brand-navy dark:text-slate-200 hover:bg-[#F3F8FB] dark:hover:bg-[#192A3B] whitespace-nowrap cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5" />
+                <Globe className="w-3.5 h-3.5 text-brand-teal dark:text-brand-teal-light" />
                 <span>{lang === 'en' ? 'EN / မြန်မာ' : 'မြန်မာ / EN'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDark((d) => !d)}
                 aria-label="Toggle dark mode"
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-[#243649] px-2.5 py-1.5 font-medium text-brand-navy dark:text-slate-200 hover:bg-[#F3F8FB] dark:hover:bg-[#192A3B] whitespace-nowrap cursor-pointer"
               >
-                {dark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                {dark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-brand-teal" />}
                 <span>{dark ? dict.modes.light : dict.modes.dark}</span>
               </button>
             </div>
@@ -1440,28 +1440,28 @@ export default function App() {
       <main className="flex-1 mx-auto w-full max-w-[1280px] px-4 sm:px-6 py-8">
         {loading || (view === 'admin' && !authReady) ? (
           <div className="space-y-8">
-            <div className="h-72 rounded-xl bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
+            <div className="h-72 rounded-xl bg-slate-200 dark:bg-[#192A3B] animate-pulse" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-80 rounded-xl bg-zinc-200 dark:bg-zinc-800 animate-pulse"
+                  className="h-80 rounded-xl bg-slate-200 dark:bg-[#192A3B] animate-pulse"
                 />
               ))}
             </div>
           </div>
         ) : view === 'admin' ? (
           !authUser ? (
-            <div className="max-w-md mx-auto my-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-8 space-y-5 shadow-sm">
-              <div className="flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100">
-                <ShieldCheck className="w-5 h-5" />
+            <div className="max-w-md mx-auto my-12 rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-8 space-y-5 shadow-sm">
+              <div className="flex items-center gap-2.5 text-brand-navy dark:text-white">
+                <ShieldCheck className="w-5 h-5 text-brand-teal dark:text-brand-teal-light" />
                 <h1 className="font-display text-lg font-bold">{dict.auth.sellerGateTitle}</h1>
               </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 {dict.auth.sellerGateDesc}
               </p>
               {authUiError && (
-                <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                <p className="text-xs font-medium text-brand-coral dark:text-[#FF786D]">
                   {authUiError}
                 </p>
               )}
@@ -1476,7 +1476,7 @@ export default function App() {
                       setAuthUiError(dict.auth.popupError);
                     }
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-2.5 text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brand-navy dark:bg-brand-teal px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-colors cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>{dict.auth.signInGoogle}</span>
@@ -1484,25 +1484,25 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigate('shop')}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="w-full rounded-lg border border-slate-200 dark:border-[#243649] px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-[#F3F8FB] dark:hover:bg-[#192A3B] cursor-pointer"
                 >
                   {dict.admin.backToStore}
                 </button>
               </div>
             </div>
           ) : !isSellerAdmin ? (
-            <div className="max-w-md mx-auto my-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-8 space-y-5 shadow-sm">
-              <h1 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="max-w-md mx-auto my-12 rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-8 space-y-5 shadow-sm">
+              <h1 className="font-display text-lg font-bold text-brand-navy dark:text-white">
                 {dict.auth.sellerGateTitle}
               </h1>
-              <p className="text-xs text-red-600 dark:text-red-400 leading-relaxed">
+              <p className="text-xs text-brand-coral dark:text-[#FF786D] leading-relaxed">
                 {dict.auth.sellerUnauthorized} ({authUser.email})
               </p>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>{dict.auth.signOut}</span>
@@ -1510,7 +1510,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigate('shop')}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                  className="rounded-lg border border-slate-200 dark:border-[#243649] px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-[#F3F8FB] dark:hover:bg-[#192A3B] cursor-pointer"
                 >
                   {dict.admin.backToStore}
                 </button>
@@ -1613,15 +1613,15 @@ export default function App() {
               <section aria-label={dict.home.popularHeading} className="space-y-5">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <h2 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-brand-navy dark:text-white">
                       {dict.home.popularHeading}
                     </h2>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                       {dict.home.popularSub}
                     </p>
                   </div>
 
-                  <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#16191F] p-0.5">
+                  <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#131F2B] p-0.5">
                     <button
                       type="button"
                       onClick={() => updateBuyerProductLayout('grid2')}
@@ -1629,8 +1629,8 @@ export default function App() {
                       title={dict.home.grid2View}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         buyerProductLayout === 'grid2'
-                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                          : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#192A3B]'
                       }`}
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
@@ -1643,8 +1643,8 @@ export default function App() {
                       title={dict.home.listView}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         buyerProductLayout === 'list'
-                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                          : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#192A3B]'
                       }`}
                     >
                       <List className="w-3.5 h-3.5" />
@@ -1681,30 +1681,30 @@ export default function App() {
             <section
               ref={catalogRef}
               aria-label={dict.home.catalogHeading}
-              className="space-y-6 pt-4 border-t border-zinc-200 dark:border-zinc-800"
+              className="space-y-6 pt-4 border-t border-slate-200 dark:border-[#1D2B3A]"
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-brand-navy dark:text-white">
                   {dict.home.catalogHeading}
                 </h2>
 
                 {/* Search + Sort + Popular Filter */}
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="relative flex-1 sm:flex-none sm:w-72">
-                    <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={dict.home.searchPlaceholder}
-                      className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#16191F] pl-9 pr-8 py-2 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100"
+                      className="w-full rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#131F2B] pl-9 pr-8 py-2 text-sm text-brand-navy dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-teal dark:focus:ring-brand-teal-light"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
                         aria-label="Clear search"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1716,8 +1716,8 @@ export default function App() {
                     onClick={() => setPopularOnly((p) => !p)}
                     className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       popularOnly
-                        ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                        : 'bg-white dark:bg-[#16191F] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-zinc-400'
+                        ? 'bg-brand-navy text-white border-brand-navy dark:bg-brand-teal dark:text-white dark:border-brand-teal'
+                        : 'bg-white dark:bg-[#131F2B] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#243649] hover:border-brand-teal/50'
                     }`}
                   >
                     {dict.home.popularOnly}
@@ -1727,7 +1727,7 @@ export default function App() {
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     aria-label="Sort products"
-                    className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#16191F] px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 focus:outline-none cursor-pointer"
+                    className="rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#131F2B] px-3 py-2 text-xs font-medium text-brand-navy dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-teal cursor-pointer"
                   >
                     <option value="popular">{dict.home.sortPopular}</option>
                     <option value="price-asc">{dict.home.sortPriceAsc}</option>
@@ -1735,7 +1735,7 @@ export default function App() {
                     <option value="newest">{dict.home.sortNewest}</option>
                   </select>
 
-                  <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#16191F] p-0.5">
+                  <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#131F2B] p-0.5">
                     <button
                       type="button"
                       onClick={() => updateBuyerProductLayout('grid2')}
@@ -1743,8 +1743,8 @@ export default function App() {
                       title={dict.home.grid2View}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         buyerProductLayout === 'grid2'
-                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                          : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#192A3B]'
                       }`}
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
@@ -1757,8 +1757,8 @@ export default function App() {
                       title={dict.home.listView}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         buyerProductLayout === 'list'
-                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                          : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#192A3B]'
                       }`}
                     >
                       <List className="w-3.5 h-3.5" />
@@ -1779,8 +1779,8 @@ export default function App() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                          : 'bg-zinc-200/70 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                          ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                          : 'bg-slate-200/75 text-slate-700 hover:bg-slate-200 dark:bg-[#131F2B] dark:text-slate-300 dark:hover:bg-[#192A3B]'
                       }`}
                     >
                       {cat === 'All' ? dict.home.allCategories : cat}
@@ -1791,8 +1791,8 @@ export default function App() {
 
               {/* Product Grid */}
               {filteredCatalog.length === 0 ? (
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-12 text-center">
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-4">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-12 text-center">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-4">
                     {dict.home.noResults}
                   </p>
                   <button
@@ -1802,7 +1802,7 @@ export default function App() {
                       setSearchQuery('');
                       setPopularOnly(false);
                     }}
-                    className="rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 cursor-pointer"
+                    className="rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-colors cursor-pointer"
                   >
                     {dict.home.clearFilters}
                   </button>
@@ -1840,10 +1840,10 @@ export default function App() {
 
       {/* Clean Editorial Footer (Buyer Storefront only) */}
       {view !== 'admin' && (
-        <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12151B] mt-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <footer className="border-t border-slate-200 dark:border-[#1D2B3A] bg-white dark:bg-[#0F1923] mt-16">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div>
-              <span className="font-display font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="font-display font-semibold text-brand-navy dark:text-white">
                 {brand.storeName}
               </span>
               <span className="mx-2">·</span>
@@ -1856,7 +1856,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('shop');
                 }}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                className="hover:text-brand-teal dark:hover:text-brand-teal-light cursor-pointer"
               >
                 {dict.nav.shop}
               </a>
@@ -1866,7 +1866,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('wishlist');
                 }}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                className="hover:text-brand-teal dark:hover:text-brand-teal-light cursor-pointer"
               >
                 {dict.nav.wishlist}
               </a>
@@ -1876,7 +1876,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('orders');
                 }}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                className="hover:text-brand-teal dark:hover:text-brand-teal-light cursor-pointer"
               >
                 {dict.nav.orders}
               </a>
@@ -1886,7 +1886,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('profile');
                 }}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                className="hover:text-brand-teal dark:hover:text-brand-teal-light cursor-pointer"
               >
                 {dict.nav.profile}
               </a>
@@ -1982,7 +1982,7 @@ export default function App() {
       {view !== 'admin' && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#12151B]/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)] pb-[env(safe-area-inset-bottom)]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-[#1D2B3A] bg-white/95 dark:bg-[#0F1923]/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(11,37,58,0.06)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.4)] pb-[env(safe-area-inset-bottom)]"
         >
           <div className="mx-auto max-w-[1280px] grid grid-cols-4 h-15 px-1">
             {(
@@ -2010,14 +2010,14 @@ export default function App() {
                   }}
                   className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 border-t-2 text-[11px] leading-tight transition-colors cursor-pointer ${
                     active
-                      ? 'border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 font-semibold'
-                      : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
+                      ? 'border-brand-coral-bright text-brand-navy dark:border-brand-coral-bright dark:text-white font-semibold'
+                      : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-brand-navy dark:hover:text-white font-medium'
                   }`}
                 >
                   <span className="relative inline-flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                     {count > 0 && (
-                      <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[9px] font-mono-tabular font-bold flex items-center justify-center">
+                      <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-brand-coral text-white text-[9px] font-mono-tabular font-bold flex items-center justify-center">
                         {count}
                       </span>
                     )}
@@ -2036,12 +2036,12 @@ export default function App() {
           type="button"
           onClick={() => openChatWithContext()}
           aria-label={dict.modes.liveChat}
-          className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-zinc-100 px-4 py-3 text-xs font-semibold text-white dark:text-zinc-900 shadow-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-transform hover:-translate-y-0.5 cursor-pointer"
+          className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-navy dark:bg-brand-teal px-4 py-3 text-xs font-semibold text-white shadow-lg hover:bg-brand-teal dark:hover:bg-brand-teal-light transition-all hover:-translate-y-0.5 cursor-pointer"
         >
           <MessageSquare className="w-4 h-4" />
           <span>{dict.modes.liveChat}</span>
           {unreadBuyerCount > 0 && (
-            <span className="font-mono-tabular px-1.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-bold">
+            <span className="font-mono-tabular px-1.5 py-0.5 rounded-full bg-brand-coral text-white text-[10px] font-bold">
               {unreadBuyerCount}
             </span>
           )}
@@ -2061,7 +2061,7 @@ export default function App() {
           }}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-6 shadow-2xl relative"
+            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-6 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -2071,7 +2071,7 @@ export default function App() {
                 setPendingWishlistId(null);
               }}
               aria-label="Close sign-in dialog"
-              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 cursor-pointer"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-[#192A3B] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2156,7 +2156,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className={`fixed left-1/2 -translate-x-1/2 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-lg ${
+          className={`fixed left-1/2 -translate-x-1/2 z-50 rounded-lg bg-brand-navy dark:bg-brand-teal px-4 py-2.5 text-xs font-medium text-white shadow-lg ${
             view !== 'admin' ? 'bottom-20 md:bottom-5' : 'bottom-5'
           }`}
         >

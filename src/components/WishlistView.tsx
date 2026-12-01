@@ -47,7 +47,7 @@ export function WishlistView({
         </div>
 
         {isAuthenticated && items.length > 0 && onChangeLayout && (
-          <div className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#16191F] p-0.5">
+          <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] p-0.5">
             <button
               type="button"
               onClick={() => onChangeLayout('grid2')}
@@ -55,8 +55,8 @@ export function WishlistView({
               title={dict.home.grid2View}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 layout === 'grid2'
-                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-[#1C2D3E]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -69,8 +69,8 @@ export function WishlistView({
               title={dict.home.listView}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 layout === 'list'
-                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  ? 'bg-brand-navy text-white dark:bg-brand-teal dark:text-white'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-[#1C2D3E]'
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export function WishlistView({
             return (
               <article
                 key={product.id}
-                className="flex flex-row rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] overflow-hidden"
+                className="flex flex-row rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] overflow-hidden"
               >
                 <button
                   type="button"
@@ -134,7 +134,7 @@ export function WishlistView({
                       type="button"
                       disabled={outOfStock}
                       onClick={() => onMoveToBag(product)}
-                      className="flex-1 inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                      className="flex-1 inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#0F1923] px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-brand-navy dark:text-slate-100 hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-teal-light disabled:opacity-40 whitespace-nowrap cursor-pointer"
                     >
                       <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">{dict.wishlist.moveToBag}</span>
@@ -143,7 +143,7 @@ export function WishlistView({
                       type="button"
                       disabled={outOfStock}
                       onClick={() => onBuyNow(product)}
-                      className="flex-1 inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                      className="flex-1 inline-flex min-h-[34px] items-center justify-center gap-1 rounded-lg bg-brand-coral px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-40 whitespace-nowrap cursor-pointer"
                     >
                       <Zap className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">
@@ -172,7 +172,7 @@ export function WishlistView({
             return (
               <article
                 key={product.id}
-                className="flex flex-col rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] overflow-hidden"
+                className="flex flex-col rounded-xl border border-slate-200 dark:border-[#1E2E3F] bg-white dark:bg-[#131F2B] overflow-hidden"
               >
                 <button
                   type="button"
@@ -201,7 +201,7 @@ export function WishlistView({
                       type="button"
                       disabled={outOfStock}
                       onClick={() => onMoveToBag(product)}
-                      className="flex-1 inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                      className="flex-1 inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 dark:border-[#243649] bg-white dark:bg-[#0F1923] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-brand-navy dark:text-slate-100 hover:border-brand-teal hover:text-brand-teal dark:hover:border-brand-teal-light disabled:opacity-40 whitespace-nowrap cursor-pointer"
                     >
                       <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                       <span className="truncate">{dict.wishlist.moveToBag}</span>
@@ -211,7 +211,7 @@ export function WishlistView({
                         type="button"
                         disabled={outOfStock}
                         onClick={() => onBuyNow(product)}
-                        className="flex-1 inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                        className="flex-1 inline-flex min-h-[34px] sm:min-h-[40px] items-center justify-center gap-1 rounded-lg bg-brand-coral px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-brand-coral-hover disabled:opacity-40 whitespace-nowrap cursor-pointer"
                       >
                         <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                         <span className="truncate">

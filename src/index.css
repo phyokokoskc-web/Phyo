@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-brand-navy: #0b253a;
+  --color-brand-teal: #0c5477;
+  --color-brand-teal-light: #2284b0;
+  --color-brand-coral: #dc3c31;
+  --color-brand-coral-hover: #c32f25;
+  --color-brand-coral-bright: #f05246;
+}
+
 @layer base {
   :root {
     --font-display: "Plus Jakarta Sans", "Noto Sans Myanmar", "Pyidaungsu", "Myanmar Text", system-ui, -apple-system, sans-serif;
