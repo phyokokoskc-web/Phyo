@@ -1284,13 +1284,12 @@ export default function App() {
     return () => navigator.serviceWorker.removeEventListener('message', onSwMessage);
   }, [jumpToCategory, markNotificationRead, navigate]);
 
-  const handleUtilitySignIn = () => {
-    setAuthUiError('');
-    setAuthModalOpen(true);
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-zinc-900 dark:bg-[#0D0F12] dark:text-zinc-100 transition-colors">
+    <div
+      className={`min-h-screen flex flex-col bg-[#F8F9FA] text-zinc-900 dark:bg-[#0D0F12] dark:text-zinc-100 transition-colors ${
+        view !== 'admin' ? 'pb-16 md:pb-0' : ''
+      }`}
+    >
       {/* Buyer Storefront Navigation Bar (Hidden on dedicated /seller or /admin route) */}
       {view !== 'admin' ? (
         <>
@@ -1356,151 +1355,39 @@ export default function App() {
                 })}
               </nav>
 
-              {/* Zone 3: Single Primary Action */}
-              <button
-                type="button"
-                onClick={() => {
-                  setDirectBuyRef(null);
-                  setCartOpen(true);
-                }}
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span className="font-mono-tabular">
-                  {dict.nav.bag} ({totalBagCount})
-                </span>
-              </button>
-            </div>
-
-            {/* Mobile Primary Navigation Row (Always visible on phone screens) */}
-            <nav
-              aria-label="Mobile navigation"
-              className="md:hidden border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-900/50"
-            >
-              <div className="mx-auto max-w-[1280px] grid grid-cols-4 px-1">
-                {(
-                  [
-                    { id: 'shop', href: '/', label: dict.nav.shop, Icon: Store, count: 0 },
-                    {
-                      id: 'wishlist',
-                      href: '/wishlist',
-                      label: dict.nav.wishlist,
-                      Icon: Heart,
-                      count: wishlist.length,
-                    },
-                    { id: 'orders', href: '/orders', label: dict.nav.orders, Icon: Package, count: 0 },
-                    { id: 'profile', href: '/profile', label: dict.nav.profile, Icon: UserIcon, count: 0 },
-                  ] as const
-                ).map(({ id, href, label, Icon, count }) => {
-                  const active = view === id;
-                  return (
-                    <a
-                      key={id}
-                      href={href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate(id);
-                      }}
-                      className={`flex flex-col items-center justify-center gap-1 py-2 px-1 border-b-2 text-[11px] leading-tight transition-colors cursor-pointer ${
-                        active
-                          ? 'border-zinc-900 dark:border-zinc-100 bg-white dark:bg-[#12151B] text-zinc-900 dark:text-zinc-100 font-semibold'
-                          : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
-                      }`}
-                    >
-                      <span className="relative inline-flex items-center justify-center">
-                        <Icon className="w-4 h-4" />
-                        {count > 0 && (
-                          <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[9px] font-mono-tabular font-bold flex items-center justify-center">
-                            {count}
-                          </span>
-                        )}
-                      </span>
-                      <span className="truncate max-w-full">{label}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </nav>
-          </header>
-
-          {/* Secondary Workspace Utility Strip */}
-          <div className="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#12151B]">
-            <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-2 flex flex-wrap items-center justify-start sm:justify-end gap-2.5 text-xs">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                {isAuthenticated ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate('profile')}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <UserIcon className="w-3.5 h-3.5" />
-                    <span className="max-w-[120px] truncate">
-                      {profile.name !== 'Guest Buyer'
-                        ? profile.name
-                        : authUser?.displayName || authUser?.phoneNumber || dict.nav.profile}
-                    </span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleUtilitySignIn}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span>{dict.auth.signInOrUp}</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setLang((l) => (l === 'en' ? 'mm' : 'en'))}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{lang === 'en' ? 'EN / မြန်မာ' : 'မြန်မာ / EN'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDark((d) => !d)}
-                  aria-label="Toggle dark mode"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  {dark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-                  <span>{dark ? dict.modes.light : dict.modes.dark}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openChatWithContext()}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>{dict.modes.liveChat}</span>
-                  {unreadBuyerCount > 0 && (
-                    <span className="font-mono-tabular font-bold text-amber-600 dark:text-amber-400">
-                      ({unreadBuyerCount})
-                    </span>
-                  )}
-                </button>
-
+              {/* Zone 3: Alerts & Primary Bag Action */}
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setNotificationsOpen(true)}
                   aria-label={dict.notifications.bellLabel}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Bell className="w-3.5 h-3.5" />
-                  <span>{dict.notifications.bellLabel}</span>
+                  <Bell className="w-4 h-4" />
+                  <span className="hidden sm:inline">{dict.notifications.bellLabel}</span>
                   {unreadNotifCount > 0 && (
-                    <span className="font-mono-tabular font-bold text-amber-600 dark:text-amber-400">
-                      ({unreadNotifCount})
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-mono-tabular font-bold">
+                      {unreadNotifCount}
                     </span>
                   )}
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDirectBuyRef(null);
+                    setCartOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span className="font-mono-tabular">
+                    {dict.nav.bag} ({totalBagCount})
+                  </span>
+                </button>
               </div>
             </div>
-          </div>
+          </header>
         </>
       ) : (
         /* Dedicated Seller Admin Header */
@@ -1700,6 +1587,9 @@ export default function App() {
             wishlistCount={wishlist.length}
             chatCount={buyerThread?.messages.length || 0}
             lang={lang}
+            dark={dark}
+            onToggleLang={() => setLang((l) => (l === 'en' ? 'mm' : 'en'))}
+            onToggleDark={() => setDark((d) => !d)}
             onSignInGoogle={handleGoogleSignIn}
             onSignOut={handleSignOut}
             onSwitchAccount={() => {
@@ -2088,13 +1978,65 @@ export default function App() {
         onDeleteMessage={handleDeleteChatMessage}
       />
 
+      {/* Mobile Bottom Primary Navigation Bar */}
+      {view !== 'admin' && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#12151B]/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)] pb-[env(safe-area-inset-bottom)]"
+        >
+          <div className="mx-auto max-w-[1280px] grid grid-cols-4 h-15 px-1">
+            {(
+              [
+                { id: 'shop', href: '/', label: dict.nav.shop, Icon: Store, count: 0 },
+                {
+                  id: 'wishlist',
+                  href: '/wishlist',
+                  label: dict.nav.wishlist,
+                  Icon: Heart,
+                  count: wishlist.length,
+                },
+                { id: 'orders', href: '/orders', label: dict.nav.orders, Icon: Package, count: 0 },
+                { id: 'profile', href: '/profile', label: dict.nav.profile, Icon: UserIcon, count: 0 },
+              ] as const
+            ).map(({ id, href, label, Icon, count }) => {
+              const active = view === id;
+              return (
+                <a
+                  key={id}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(id);
+                  }}
+                  className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 border-t-2 text-[11px] leading-tight transition-colors cursor-pointer ${
+                    active
+                      ? 'border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 font-semibold'
+                      : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
+                  }`}
+                >
+                  <span className="relative inline-flex items-center justify-center">
+                    <Icon className="w-4.5 h-4.5" />
+                    {count > 0 && (
+                      <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[9px] font-mono-tabular font-bold flex items-center justify-center">
+                        {count}
+                      </span>
+                    )}
+                  </span>
+                  <span className="truncate max-w-full">{label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+
       {/* Floating Chat Trigger (Buyer Mode when closed) */}
       {!chatOpen && view !== 'admin' && (
         <button
           type="button"
           onClick={() => openChatWithContext()}
           aria-label={dict.modes.liveChat}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-zinc-100 px-4 py-3 text-xs font-semibold text-white dark:text-zinc-900 shadow-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-transform hover:-translate-y-0.5 cursor-pointer"
+          className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40 inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-zinc-100 px-4 py-3 text-xs font-semibold text-white dark:text-zinc-900 shadow-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-transform hover:-translate-y-0.5 cursor-pointer"
         >
           <MessageSquare className="w-4 h-4" />
           <span>{dict.modes.liveChat}</span>
@@ -2214,7 +2156,9 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-lg"
+          className={`fixed left-1/2 -translate-x-1/2 z-50 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-lg ${
+            view !== 'admin' ? 'bottom-20 md:bottom-5' : 'bottom-5'
+          }`}
         >
           {toast}
         </div>

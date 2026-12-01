@@ -174,6 +174,9 @@ export const copy = {
       newAccount: 'New Account',
       accountNotFound: 'No saved buyer matched that phone or email.',
       switchedSuccess: 'Switched buyer account',
+      preferencesHeading: 'App Preferences',
+      languageLabel: 'Language',
+      themeLabel: 'Appearance',
     },
     chat: {
       title: 'Live Seller Support',
@@ -524,6 +527,9 @@ export const copy = {
       newAccount: 'အကောင့်အသစ်ဖွင့်မည်',
       accountNotFound: 'ထိုဖုန်းနံပါတ် သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်မတွေ့ပါ။',
       switchedSuccess: 'အကောင့်ပြောင်းလဲပြီးပါပြီ',
+      preferencesHeading: 'အက်ပ် ဆက်တင်များ',
+      languageLabel: 'ဘာသာစကား',
+      themeLabel: 'မျက်နှာပြင် အရောင်',
     },
     chat: {
       title: 'ရောင်းသူနှင့် တိုက်ရိုက်စကားပြောခန်း',

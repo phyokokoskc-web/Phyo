@@ -11,6 +11,9 @@ import {
   MessageSquare,
   RefreshCw,
   ShieldCheck,
+  Globe,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import type { Address, Language, UserProfile } from '../types';
 import { t } from '../i18n';
@@ -33,6 +36,9 @@ interface ProfileViewProps {
   wishlistCount?: number;
   chatCount?: number;
   lang: Language;
+  dark: boolean;
+  onToggleLang: () => void;
+  onToggleDark: () => void;
   onSignInGoogle: () => Promise<void>;
   onSignOut: () => Promise<void>;
   onSwitchAccount?: () => void;
@@ -63,6 +69,9 @@ export function ProfileView({
   wishlistCount = 0,
   chatCount = 0,
   lang,
+  dark,
+  onToggleLang,
+  onToggleDark,
   onSignInGoogle,
   onSignOut,
   onSwitchAccount,
@@ -88,9 +97,51 @@ export function ProfileView({
     setPhone(profile.phone);
   }, [profile.id, profile.name, profile.email, profile.phone]);
 
+  const preferencesCard = (
+    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-5 space-y-3">
+      <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        {dict.profile.preferencesHeading}
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={onToggleLang}
+          className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 px-3.5 py-2.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <Globe className="w-4 h-4 text-zinc-500" />
+            <span>{dict.profile.languageLabel}</span>
+          </span>
+          <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            {lang === 'en' ? 'EN / မြန်မာ' : 'မြန်မာ / EN'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleDark}
+          aria-label="Toggle dark mode"
+          className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 px-3.5 py-2.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            {dark ? (
+              <Sun className="w-4 h-4 text-amber-500" />
+            ) : (
+              <Moon className="w-4 h-4 text-zinc-500" />
+            )}
+            <span>{dict.profile.themeLabel}</span>
+          </span>
+          <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            {dark ? dict.modes.light : dict.modes.dark}
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+
   if (!isAuthenticated) {
     return (
-      <section className="space-y-8">
+      <section className="space-y-6">
         <div className="border-b border-zinc-200 dark:border-zinc-800 pb-5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
             {dict.profile.heading}
@@ -98,13 +149,16 @@ export function ProfileView({
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">{dict.profile.subtitle}</p>
         </div>
 
-        <div className="max-w-lg rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-6">
-          <BuyerAuthPanel
-            lang={lang}
-            onSignInGoogle={onSignInGoogle}
-            title={dict.auth.buyerGateTitle}
-            subtitle={dict.auth.buyerGateDesc}
-          />
+        <div className="max-w-lg space-y-5">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-6">
+            <BuyerAuthPanel
+              lang={lang}
+              onSignInGoogle={onSignInGoogle}
+              title={dict.auth.buyerGateTitle}
+              subtitle={dict.auth.buyerGateDesc}
+            />
+          </div>
+          {preferencesCard}
         </div>
       </section>
     );
@@ -214,7 +268,10 @@ export function ProfileView({
         </div>
       </div>
 
-      {/* Synced Account & Returning History Summary */}
+      {/* App Preferences (Language & Theme) */}
+      {preferencesCard}
+
+      {/* Synced Account & History Summary */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16191F] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
